@@ -27,6 +27,10 @@ pub struct BookConfig {
     #[serde(default)]
     pub styles: HashMap<String, String>,
 
+    /// Custom scripts, like `styles`: `website` loads after highlight.js and before the page is highlighted
+    #[serde(default)]
+    pub scripts: HashMap<String, String>,
+
     /// User-defined variables that can be used in Markdown with {{ book.xxx }} syntax
     #[serde(default)]
     pub variables: HashMap<String, serde_json::Value>,
@@ -136,6 +140,11 @@ impl BookConfig {
             .and_then(|options| options.get("expanded"))
             .and_then(serde_json::Value::as_bool)
             .unwrap_or(true)
+    }
+
+    /// The custom script for the website output, if configured.
+    pub fn get_website_script(&self) -> Option<&String> {
+        self.scripts.get("website")
     }
 }
 
